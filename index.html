@@ -354,6 +354,126 @@
     }
     .download-link:hover { text-decoration: underline; }
 
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+    .mini-kpi {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+    }
+    .mini-kpi.teal { border-top-color: var(--teal); }
+    .mini-kpi.amber { border-top-color: var(--amber); }
+    .mini-kpi.vermilion { border-top-color: var(--vermilion); }
+    .mini-kpi .mk-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .mini-kpi .mk-val {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #102a43;
+      margin: 0.15rem 0 0.1rem;
+    }
+    .mini-kpi .mk-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .eq-card {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+    }
+    .eq-card.teal { border-left-color: var(--teal); }
+    .eq-card.vermilion { border-left-color: var(--vermilion); }
+    .eq-card.full-span { grid-column: 1 / -1; }
+    .eq-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #102a43;
+      margin: 0 0 0.35rem;
+    }
+    .eq-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 0.55rem;
+    }
+    .math-block {
+      font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid #e4e7ec;
+      border-radius: 6px;
+      padding: 0.65rem 0.9rem;
+      overflow-x: auto;
+      line-height: 1.9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .math-block + .math-block { margin-top: 0.5rem; }
+    .eq-num {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.16em;
+      line-height: 1.1;
+      font-size: 0.88em;
+    }
+    .frac .num {
+      border-bottom: 1px solid #111827;
+      padding: 0 0.22em 0.08em;
+    }
+    .frac .den {
+      padding: 0.08em 0.22em 0;
+    }
+    .sum-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.0;
+      margin: 0 0.15em;
+    }
+    .sum-op .lim { font-size: 0.64em; }
+    .sum-op .sym { font-size: 1.32em; line-height: 0.95; }
+    .big-paren { font-size: 1.35em; vertical-align: middle; }
+    .sub-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #102a43;
+      margin: 1rem 0 0.35rem;
+    }
+
     footer {
       text-align: center;
       padding: 1.5rem 1rem 2.2rem;
@@ -377,10 +497,12 @@
     </p>
     <nav class="nav-pills">
       <a href="#mod1">1. Transient Explorer</a>
-      <a href="#mod2">2. Unified Sizing &amp; Downtime Return</a>
+      <a href="#mod2">2. Unified Sizing &amp; Downtime</a>
       <a href="#mod3">3. Latent Foothold Wave</a>
-      <a href="#mod4">4. Sensitivity Analysis (OAT &amp; Erlang-k)</a>
-      <a href="#mod5">5. Raw Mercury Datasets (37)</a>
+      <a href="#mod4">4. Sensitivity (OAT &amp; Erlang-k)</a>
+      <a href="#coupled-validation">5. Coupled Validation (k=1)</a>
+      <a href="#baseline-appendix">6. Baseline Analytical Appendix</a>
+      <a href="#mod5">7. Raw Datasets (37)</a>
     </nav>
   </div>
 </header>
@@ -671,11 +793,201 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MODULE 5: RAW MERCURY DATASETS HUB                                    -->
+  <!-- MODULE 5: COUPLED vs. DISJOINT VALIDATION AUDIT (k = 1, 30m)          -->
+  <!-- ===================================================================== -->
+  <section class="module" id="coupled-validation">
+    <div class="module-header">
+      <h2>5. Coupled vs. Disjoint Model Validation Audit (<em>k</em> = 1, 30m)</h2>
+      <span class="module-badge">Eqs. (4) &amp; (7) Verification &bull; 721 Hourly Points</span>
+    </div>
+    <p class="module-desc">
+      <strong>Methodological Rationale:</strong> In our modular SPN architecture, the persistent (P) and non-persistent (NP) attack-defense sub-models do not modify each other&rsquo;s transition rates and interact <em>solely</em> through the shared Erlang-<em>k</em> periodic clock. Because clock variance shrinks as CV<sup>2</sup> = 1/<em>k</em>, the memoryless exponential clock (<strong><em>k</em> = 1, CV = 1.0</strong>) represents the <strong>strict worst-case upper bound</strong> for stochastic coupling&mdash;exhibiting 10&times; greater clock variance than the nominal <em>k</em> = 10 schedule. While the fully integrated three-submodel CTMC becomes numerically intractable for <em>k</em> &gt; 1 due to Cartesian state-space explosion, solving the complete coupled SPN in Mercury at <em>k</em> = 1 (<code>30m</code>, 721 hourly points, &epsilon; = 10<sup>&minus;7</sup>) directly tests the independence hypotheses behind <strong>Eq. (4)</strong> (global system compromise, PAS<sub>sys</sub>) and <strong>Eq. (7)</strong> (system pre-compromise downtime, DT<sub>sys</sub>). Because Eqs. (4) and (7) match the integrated net within <strong>0.011 pp</strong> and <strong>0.027%</strong> even under worst-case <em>k</em> = 1 variance, evaluating the disjoint sub-models at <strong><em>k</em> = 10</strong> is rigorously justified: it captures the critical <strong>&minus;23.18 pp</strong> reduction in persistent compromise relative to <em>k</em> = 1 while keeping the decoupling approximation error more than three orders of magnitude smaller.
+    </p>
+
+    <div class="mini-kpi-grid">
+      <div class="mini-kpi">
+        <div class="mk-label">Max |&Delta;PAS<sub>sys</sub>(<em>t</em>)| &mdash; Eq. (4)</div>
+        <div class="mk-val">0.0109 pp</div>
+        <div class="mk-sub">Peak at <em>t</em> = 342 h (RMSE 0.0087 pp; &minus;0.0069 pp at 720 h).</div>
+      </div>
+      <div class="mini-kpi teal">
+        <div class="mk-label">DT<sub>sys</sub> Error &mdash; Eq. (7)</div>
+        <div class="mk-val">&minus;0.027% (&minus;0.75 s)</div>
+        <div class="mk-sub">0.7746 h (Eq. 7) vs. 0.7748 h (Coupled) over 720 h.</div>
+      </div>
+      <div class="mini-kpi amber">
+        <div class="mk-label">Marginal &amp; PE<sub><em>H</em></sub><sup>AUC</sup> Match</div>
+        <div class="mk-val">&le; 3.6 &times; 10<sup>&minus;5</sup> pp</div>
+        <div class="mk-sub">PAS-P, PAS-NP, Elusiveness &amp; &Delta;<sup>AUC</sup> are virtually identical.</div>
+      </div>
+      <div class="mini-kpi vermilion">
+        <div class="mk-label">Max Pearson &rho;(<em>C</em><sub>P</sub>, <em>C</em><sub>NP</sub>)</div>
+        <div class="mk-val">0.0020</div>
+        <div class="mk-sub">Peaks at <em>t</em> = 32 h (0.0009 at 720 h); Eq. (4) is mildly conservative.</div>
+      </div>
+    </div>
+
+    <div class="controls-bar" style="justify-content:space-between;">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Left Plot View:</span>
+        <button class="btn active" id="btn-cv-overlay" onclick="selectCoupledView('overlay')">Overlay Trajectories (Coupled vs. Disjoint)</button>
+        <button class="btn" id="btn-cv-dt" onclick="selectCoupledView('dt')">Downtime Integrand P<sub>DT,sys</sub>(<em>t</em>)</button>
+      </div>
+      <div class="ctrl-group" style="font-size:0.82rem;">
+        <span class="ctrl-label">Raw Files:</span>
+        <a class="download-link" href="data/CombinedModel-SA-k-1.txt" download>CombinedModel-SA-k-1.txt</a> &bull;
+        <a class="download-link" href="data/P-SA-k-1.txt" download>P-SA-k-1.txt</a> &bull;
+        <a class="download-link" href="data/NP-SA-k-1.txt" download>NP-SA-k-1.txt</a>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="plot-box" id="plot-coupled-left"></div>
+      <div class="plot-box" id="plot-coupled-right"></div>
+    </div>
+
+    <div class="sub-heading">Table 5A. Point-by-Point Trajectory Audit Across All 721 Hourly Evaluation Points (<em>k</em> = 1, 30m, <em>t</em> &isin; [0, 720] h)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric (Coupled &minus; Disjoint / Eq.)</th>
+            <th>Max Abs. Diff.</th>
+            <th>Peak Hour</th>
+            <th>RMSE (721 pts)</th>
+            <th>Diff. at <em>t</em> = 720 h</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-coupled-traj"></tbody>
+      </table>
+    </div>
+
+    <div class="sub-heading">Table 5B. Key Milestones &amp; Time-Integrated Metrics Comparison (<em>k</em> = 1, 30m, <em>H</em> = 720 h)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Milestone / Integrated Metric</th>
+            <th>Integrated 3-Submodel SPN</th>
+            <th>Disjoint Models / Eqs. (4) &amp; (7)</th>
+            <th>Absolute Difference</th>
+            <th>Relative Error</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-coupled-milestones"></tbody>
+      </table>
+    </div>
+
+    <p class="info-note">
+      <strong>Physical Interpretation of the Residual:</strong> Under the shared exponential clock (<em>k</em> = 1), unusually long inter-trigger intervals simultaneously favor both persistent and non-persistent progression, producing a tiny positive correlation (&rho; &le; 0.0020) that makes Eq. (4) slightly conservative (at most +0.0109 pp). Likewise, the &minus;0.75 s (&minus;0.027%) downtime difference in Eq. (7) decomposes cleanly into &minus;0.47 s (&minus;0.017%) from that conservative survival term plus &minus;0.28 s (&minus;0.010%) from 6-decimal rounding of <em>d</em> = 4/3600 h in <code>P-SA-k-1.txt</code>&mdash;still 5&times; more accurate than the renewal approximation (<em>d</em>/(<em>T</em>+<em>d</em>))&middot;RMTTC<sub>sys</sub> (+0.143%, +3.98 s).
+    </p>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 6: ANALYTICAL APPENDIX (CLOSED-FORM UNDEFENDED BASELINES)      -->
+  <!-- ===================================================================== -->
+  <section class="module" id="baseline-appendix">
+    <div class="module-header">
+      <h2>6. Analytical Appendix: Closed-Form Solutions for Undefended Baselines</h2>
+      <span class="module-badge">Exact Phase-Type Derivations &bull; Max |Err| &le; 3.49 &times; 10<sup>&minus;6</sup></span>
+    </div>
+    <p class="module-desc">
+      When MTD is disabled, both attack sub-models reduce to acyclic phase-type absorption processes whose transient probabilities admit exact closed-form analytical expressions. This online appendix complements the manuscript by presenting the complete derivations and verifying them point-by-point against the numerical Mercury uniformization baseline trajectories across all 721 hourly evaluation points (<em>t</em> &isin; [0, 720]&nbsp;h).
+    </p>
+
+    <div class="eq-grid">
+      <div class="eq-card">
+        <div class="eq-title">A.1 Non-Persistent Baseline (Erlang-4)</div>
+        <p class="eq-text">
+          Four identical exponential stages with rate &lambda;<sub>NP</sub> = 1/6&nbsp;h<sup>&minus;1</sup> follow an Erlang-4 distribution with exact mean E[<em>T</em><sub>NP</sub>] = 24.00&nbsp;h and median <em>t</em><sub>50</sub> = 22.03&nbsp;h:
+        </p>
+        <div class="math-block">
+          <span>
+            <em>F</em><sub>NP</sub>(<em>t</em>) = 1 &minus; <em>e</em><sup>&minus;<em>t</em>/6</sup>
+            <span class="sum-op"><span class="lim">3</span><span class="sym">&Sigma;</span><span class="lim"><em>j</em>=0</span></span>
+            <span class="frac"><span class="num">(<em>t</em>/6)<sup><em>j</em></sup></span><span class="den"><em>j</em>!</span></span>
+          </span>
+          <span class="eq-num">(A.1)</span>
+        </div>
+      </div>
+
+      <div class="eq-card teal">
+        <div class="eq-title">A.2 Elusiveness Baseline (Pre-Reconnaissance Survival)</div>
+        <p class="eq-text">
+          Without variant switching, leaving the clean pre-reconnaissance state occurs upon the single exponential firing of <code>Recon_V1</code> (&lambda;<sub><em>r</em></sub> = 1/12&nbsp;h<sup>&minus;1</sup>), yielding E[<em>T</em><sub>Elus</sub>] = 12.00&nbsp;h and exact half-life <em>t</em><sub>50</sub> = 12 ln 2 &approx; 8.32&nbsp;h:
+        </p>
+        <div class="math-block">
+          <span>
+            <em>E</em><sub>Base</sub>(<em>t</em>) = <em>e</em><sup>&minus;<em>t</em>/12</sup>
+          </span>
+          <span class="eq-num">(A.2)</span>
+        </div>
+      </div>
+
+      <div class="eq-card vermilion full-span">
+        <div class="eq-title">A.3 Persistent Baseline (Five-Stage Hypoexponential) &amp; System Union</div>
+        <p class="eq-text">
+          On a static variant, the five Cyber Kill Chain stages execute sequentially with exponential rates <em>a</em> = &lambda;<sub><em>r</em></sub> = &lambda;<sub><em>e</em></sub> = 1/12&nbsp;h<sup>&minus;1</sup>, <em>b</em> = &lambda;<sub><em>i</em></sub> = &lambda;<sub><em>s</em></sub> = 4&nbsp;h<sup>&minus;1</sup>, and <em>c</em> = &lambda;<sub><em>x</em></sub> = 2&nbsp;h<sup>&minus;1</sup>, yielding exact mean time to compromise E[<em>T</em><sub>P</sub>] = 12 + 12 + 0.25 + 0.25 + 0.5 = 25.00&nbsp;h (<em>t</em><sub>50</sub> = 21.15&nbsp;h). The Laplace transform of the compromise CDF and its exact partial-fraction inversion are:
+        </p>
+        <div class="math-block">
+          <span>
+            &#8466;{<em>F</em><sub>P</sub>}(<em>s</em>) =
+            <span class="frac"><span class="num">1</span><span class="den"><em>s</em></span></span>
+            <span class="big-paren">(</span><span class="frac"><span class="num"><em>a</em></span><span class="den"><em>s</em> + <em>a</em></span></span><span class="big-paren">)</span><sup>2</sup>
+            <span class="big-paren">(</span><span class="frac"><span class="num"><em>b</em></span><span class="den"><em>s</em> + <em>b</em></span></span><span class="big-paren">)</span><sup>2</sup>
+            <span class="big-paren">(</span><span class="frac"><span class="num"><em>c</em></span><span class="den"><em>s</em> + <em>c</em></span></span><span class="big-paren">)</span>
+          </span>
+          <span class="eq-num">(A.3)</span>
+        </div>
+        <div class="math-block">
+          <span>
+            <em>F</em><sub>P</sub>(<em>t</em>) = 1 &minus;
+            <span class="big-paren">(</span><span class="frac"><span class="num">54,632,448</span><span class="den">54,922,367</span></span> +
+            <span class="frac"><span class="num">4,608</span><span class="den">50,807</span></span>&thinsp;<em>t</em><span class="big-paren">)</span><em>e</em><sup>&minus;<em>t</em>/12</sup>
+            &minus; <span class="frac"><span class="num">4</span><span class="den">529</span></span>&thinsp;<em>e</em><sup>&minus;2<em>t</em></sup>
+            + <span class="big-paren">(</span><span class="frac"><span class="num">237</span><span class="den">103,823</span></span> +
+            <span class="frac"><span class="num">4</span><span class="den">2,209</span></span>&thinsp;<em>t</em><span class="big-paren">)</span><em>e</em><sup>&minus;4<em>t</em></sup>
+          </span>
+          <span class="eq-num">(A.4)</span>
+        </div>
+        <div class="math-block">
+          <span>
+            <em>F</em><sub>sys</sub>(<em>t</em>) = 1 &minus; (1 &minus; <em>F</em><sub>P</sub>(<em>t</em>))(1 &minus; <em>F</em><sub>NP</sub>(<em>t</em>)),
+            &nbsp;&nbsp;with E[<em>T</em><sub>sys</sub>] = 16.62&nbsp;h, &nbsp;<em>t</em><sub>50</sub> = 15.24&nbsp;h
+          </span>
+          <span class="eq-num">(A.5)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="plot-box" id="plot-base-overlay"></div>
+      <div class="plot-box" id="plot-base-error"></div>
+    </div>
+
+    <div class="sub-heading">Table 6A. Closed-Form Analytical Baseline Solutions vs. Mercury Uniformization Outputs (721 Points, <em>t</em> &isin; [0, 720] h)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Baseline Metric</th>
+            <th><em>t</em><sub>50</sub> (Exact / Mercury)</th>
+            <th><em>t</em> = 24 h (Exact / Mercury)</th>
+            <th>E[<em>T</em>] (Exact / AUC)</th>
+            <th>Max Abs. Diff. (721 pts)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-baseline-verify"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 7: RAW MERCURY DATASETS HUB (anchor #mod5 preserved)           -->
   <!-- ===================================================================== -->
   <section class="module" id="mod5">
     <div class="module-header">
-      <h2>5. Raw Mercury Datasets (Open-Science Repository)</h2>
+      <h2>7. Raw Mercury Datasets (Open-Science Repository)</h2>
       <span class="module-badge">37 Numerical Uniformization Files</span>
     </div>
     <p class="module-desc">
@@ -1347,13 +1659,182 @@ function filterDownloads() {
 }
 
 // ============================================================================
-// INITIALIZE ALL 5 MODULES
+// MODULE 5: COUPLED vs. DISJOINT VALIDATION AUDIT (k = 1, 30m)
+// ============================================================================
+let currentCoupledView = "overlay";
+
+function selectCoupledView(v) {
+  currentCoupledView = v;
+  document.getElementById("btn-cv-overlay").classList.toggle("active", v === "overlay");
+  document.getElementById("btn-cv-dt").classList.toggle("active", v === "dt");
+  renderCoupledValidation();
+}
+
+function renderCoupledValidation() {
+  const C = D.coupled_k1;
+  if (!C) return;
+
+  // Left chart: Overlay or Downtime Integrand
+  if (currentCoupledView === "overlay") {
+    Plotly.newPlot("plot-coupled-left", [
+      {
+        x: TIME, y: C.pas_sys_coup, name: "PAS_sys (Coupled SPN)",
+        mode: "lines", line: { color: "#111111", width: 2.6 }
+      },
+      {
+        x: TIME, y: C.pas_sys_eq4, name: "PAS_sys (Eq. 4 Disjoint)",
+        mode: "lines", line: { color: "#E69F00", width: 2.0, dash: "dot" }
+      },
+      {
+        x: TIME, y: C.pas_p_coup, name: "PAS-P (Coupled)",
+        mode: "lines", line: { color: "#D55E00", width: 1.9 }
+      },
+      {
+        x: TIME, y: C.elus_coup, name: "Elusiveness (Coupled)",
+        mode: "lines", line: { color: "#009E73", width: 1.9, dash: "dash" }
+      },
+      {
+        x: TIME, y: C.pas_np_coup, name: "PAS-NP (Coupled)",
+        mode: "lines", line: { color: "#0072B2", width: 1.9, dash: "dashdot" }
+      }
+    ], baseLayout({
+      title: { text: "Coupled 3-Submodel SPN vs. Disjoint Eq. (4) — k = 1, 30m", font: { size: 13 } },
+      xaxis: { title: "Evaluation Time (hours)", range: [0, 720], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+      yaxis: { title: "Probability (%)", range: [0, 100], gridcolor: "#e6eaef", linecolor: "#333", mirror: true }
+    }), PLOT_CFG);
+  } else {
+    Plotly.newPlot("plot-coupled-left", [
+      {
+        x: TIME, y: C.p_dt_sys_coup.map(v => v * 1e4), name: "P_DT,sys(t) Coupled SPN",
+        mode: "lines", line: { color: "#0072B2", width: 2.6 }
+      },
+      {
+        x: TIME, y: C.p_dt_sys_eq7.map(v => v * 1e4), name: "P_DT,sys(t) Eq. (7) Disjoint",
+        mode: "lines", line: { color: "#D55E00", width: 2.0, dash: "dot" }
+      }
+    ], baseLayout({
+      title: { text: "Instantaneous Pre-Compromise Downtime P_DT,sys(t) (×10⁻⁴) — k = 1", font: { size: 13 } },
+      xaxis: { title: "Evaluation Time (hours)", range: [0, 720], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+      yaxis: { title: "Instantaneous Prob. (×10⁻⁴)", range: [0, 24], gridcolor: "#e6eaef", linecolor: "#333", mirror: true }
+    }), PLOT_CFG);
+  }
+
+  // Right chart: Point-by-point Residual (Coupled - Eq. 4) & Pearson Correlation
+  Plotly.newPlot("plot-coupled-right", [
+    {
+      x: TIME, y: C.diff_pas_sys_pp, name: "PAS_sys Residual: Coupled − Eq. (4) (pp, left)",
+      mode: "lines", line: { color: "#D55E00", width: 2.3 },
+      hovertemplate: "t = %{x} h<br>Residual = %{y:.5f} pp<extra></extra>"
+    },
+    {
+      x: TIME, y: C.corr, name: "Pearson Corr. ρ(C_P, C_NP) (right)", yaxis: "y2",
+      mode: "lines", line: { color: "#0072B2", width: 2.1, dash: "dash" },
+      hovertemplate: "t = %{x} h<br>ρ = %{y:.5f}<extra></extra>"
+    }
+  ], baseLayout({
+    title: { text: "Worst-Case Coupling Residual & Induced Correlation (k = 1, CV = 1.0)", font: { size: 13 } },
+    margin: { l: 62, r: 62, t: 48, b: 48 },
+    xaxis: { title: "Evaluation Time (hours)", range: [0, 720], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+    yaxis: { title: "Coupled − Eq. (4) Residual (pp)", range: [-0.013, 0.001], gridcolor: "#e6eaef", linecolor: "#D55E00", tickfont: { color: "#D55E00" }, titlefont: { color: "#D55E00" } },
+    yaxis2: { title: "Pearson Correlation ρ(C_P, C_NP)", overlaying: "y", side: "right", range: [0, 0.0024], showgrid: false, linecolor: "#0072B2", tickfont: { color: "#0072B2" }, titlefont: { color: "#0072B2" } },
+    annotations: [
+      { x: 342, y: -0.01085, text: "Peak: −0.0109 pp (t = 342 h)", showarrow: true, arrowhead: 2, ax: 0, ay: 26, font: { size: 10.5, color: "#D55E00" } }
+    ]
+  }), PLOT_CFG);
+
+  // Tables 5A & 5B
+  let hTraj = "";
+  C.traj_table.forEach(r => {
+    const cls = r.highlight ? ' class="highlight-row"' : "";
+    hTraj += `<tr${cls}>
+      <td>${r.metric}</td>
+      <td><strong>${r.max_abs}</strong></td>
+      <td>${r.peak_h}</td>
+      <td>${r.rmse}</td>
+      <td>${r.t720}</td>
+    </tr>`;
+  });
+  document.getElementById("tbody-coupled-traj").innerHTML = hTraj;
+
+  let hMile = "";
+  C.milestones_table.forEach(r => {
+    const cls = r.highlight ? ' class="highlight-row"' : "";
+    hMile += `<tr${cls}>
+      <td>${r.metric}</td>
+      <td>${r.coupled}</td>
+      <td>${r.disjoint}</td>
+      <td><strong>${r.abs_diff}</strong></td>
+      <td>${r.rel_err}</td>
+    </tr>`;
+  });
+  document.getElementById("tbody-coupled-milestones").innerHTML = hMile;
+}
+
+// ============================================================================
+// MODULE 6: ANALYTICAL APPENDIX — UNDEFENDED BASELINES
+// ============================================================================
+function renderBaselineAppendix() {
+  const B = D.baseline_audit;
+  if (!B) return;
+
+  const t120 = TIME.slice(0, 121);
+  const M = D.main.Baseline;
+  const CF = D.closed_form;
+
+  // Left chart: Closed-Form vs Mercury Baseline Curves (0..120 h active transient)
+  Plotly.newPlot("plot-base-overlay", [
+    { x: t120, y: M.pas_np.slice(0, 121), name: "PAS-NP (Mercury)", mode: "lines", line: { color: "#0072B2", width: 2.5 } },
+    { x: t120, y: CF.pas_np.slice(0, 121), name: "PAS-NP (Eq. A.1)", mode: "lines", line: { color: "#0072B2", width: 1.7, dash: "dot" }, showlegend: false },
+    { x: t120, y: M.pas_p.slice(0, 121), name: "PAS-P (Mercury)", mode: "lines", line: { color: "#D55E00", width: 2.5 } },
+    { x: t120, y: CF.pas_p.slice(0, 121), name: "PAS-P (Eq. A.4)", mode: "lines", line: { color: "#D55E00", width: 1.7, dash: "dot" }, showlegend: false },
+    { x: t120, y: M.elus.slice(0, 121), name: "Elusiveness (Mercury)", mode: "lines", line: { color: "#009E73", width: 2.5, dash: "dash" } },
+    { x: t120, y: CF.elus.slice(0, 121), name: "Elusiveness (Eq. A.2)", mode: "lines", line: { color: "#009E73", width: 1.7, dash: "dot" }, showlegend: false },
+    { x: t120, y: M.pas_sys.slice(0, 121), name: "PAS_sys (Union, Eq. A.5)", mode: "lines", line: { color: "#111111", width: 2.2, dash: "dashdot" } }
+  ], baseLayout({
+    title: { text: "Undefended Baselines: Mercury Uniformization vs. Closed-Form (0–120 h)", font: { size: 13 } },
+    xaxis: { title: "Evaluation Time (hours)", range: [0, 120], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+    yaxis: { title: "Probability (%)", range: [0, 102], gridcolor: "#e6eaef", linecolor: "#333", mirror: true }
+  }), PLOT_CFG);
+
+  // Right chart: Point-by-Point Absolute Error |Mercury - Closed-Form| (×10^-6)
+  Plotly.newPlot("plot-base-error", [
+    { x: B.time_168, y: B.err_p.map(v => v * 1e6), name: "|PAS-P − Eq. A.4|", mode: "lines", line: { color: "#D55E00", width: 2.3 } },
+    { x: B.time_168, y: B.err_elus.map(v => v * 1e6), name: "|Elus. − Eq. A.2|", mode: "lines", line: { color: "#009E73", width: 2.1, dash: "dash" } },
+    { x: B.time_168, y: B.err_sys.map(v => v * 1e6), name: "|PAS_sys − Eq. A.5|", mode: "lines", line: { color: "#111111", width: 1.9, dash: "dashdot" } },
+    { x: B.time_168, y: B.err_np.map(v => v * 1e6), name: "|PAS-NP − Eq. A.1|", mode: "lines", line: { color: "#0072B2", width: 2.1, dash: "dot" } }
+  ], baseLayout({
+    title: { text: "Point-by-Point Verification Error |Mercury − Exact| (×10⁻⁶)", font: { size: 13 } },
+    xaxis: { title: "Evaluation Time (hours)", range: [0, 120], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+    yaxis: { title: "Absolute Probability Error (×10⁻⁶)", range: [0, 4.0], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+    annotations: [
+      { x: 24, y: 3.49, text: "Global max: 3.49 × 10⁻⁶", showarrow: true, arrowhead: 2, ax: 38, ay: -12, font: { size: 10.5, color: "#D55E00" } }
+    ]
+  }), PLOT_CFG);
+
+  // Table 6A
+  let hBase = "";
+  B.table.forEach(r => {
+    hBase += `<tr>
+      <td><strong>${r.metric}</strong></td>
+      <td>${r.t50}</td>
+      <td>${r.t24}</td>
+      <td>${r.mean}</td>
+      <td><code>${r.max_diff}</code></td>
+    </tr>`;
+  });
+  document.getElementById("tbody-baseline-verify").innerHTML = hBase;
+}
+
+// ============================================================================
+// INITIALIZE ALL 7 MODULES
 // ============================================================================
 document.getElementById("lbl-zip-kb").textContent = D.meta.raw_zip_kb.toFixed(1);
 renderTransient();
 renderComposite();
 renderFoothold();
 renderSensitivity();
+renderCoupledValidation();
+renderBaselineAppendix();
 filterDownloads();
 </script>
 </body>
