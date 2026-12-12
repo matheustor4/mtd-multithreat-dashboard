@@ -380,7 +380,7 @@
       <a href="#mod2">2. Unified Sizing &amp; Downtime Return</a>
       <a href="#mod3">3. Latent Foothold Wave</a>
       <a href="#mod4">4. Sensitivity Analysis (OAT &amp; Erlang-k)</a>
-      <a href="#mod5">5. Raw Mercury Datasets (36)</a>
+      <a href="#mod5">5. Raw Mercury Datasets (37)</a>
     </nav>
   </div>
 </header>
@@ -406,8 +406,8 @@
     </div>
     <div class="kpi-card vermilion">
       <div class="kpi-label">Open Artifact Scope</div>
-      <div class="kpi-value">36 Datasets</div>
-      <div class="kpi-note">10 main schedule curves + 16 OAT (&plusmn;50%) + 10 Erlang-<em>k</em> convergence outputs.</div>
+      <div class="kpi-value">37 Datasets</div>
+      <div class="kpi-note">10 main schedules + 16 OAT (&plusmn;50%) + 10 Erlang-<em>k</em> + 1 coupled <em>k</em>=1 validation.</div>
     </div>
   </div>
 
@@ -676,31 +676,33 @@
   <section class="module" id="mod5">
     <div class="module-header">
       <h2>5. Raw Mercury Datasets (Open-Science Repository)</h2>
-      <span class="module-badge">36 Numerical Uniformization Files</span>
+      <span class="module-badge">37 Numerical Uniformization Files</span>
     </div>
     <p class="module-desc">
-      Download all 36 raw tab-delimited Mercury transient evaluation outputs directly (10 main schedule files, 16 one-at-a-time sensitivity files at 30m, and 10 Erlang-<em>k</em> phase-convergence files). Each file contains 721 hourly evaluation points spanning <em>t</em> &isin; [0, 720]&nbsp;hours.
+      Download all 37 raw tab-delimited Mercury transient evaluation outputs directly (10 main schedule files, 16 one-at-a-time sensitivity files at 30m, 10 Erlang-<em>k</em> phase-convergence files, and 1 fully integrated three-submodel validation file at <em>k</em> = 1). Each file contains 721 hourly evaluation points spanning <em>t</em> &isin; [0, 720]&nbsp;hours.
     </p>
 
     <div class="controls-bar" style="justify-content:space-between;">
       <div class="ctrl-group">
         <span class="ctrl-label">Category:</span>
         <select id="sel-cat" onchange="filterDownloads()" style="padding:0.32rem 0.6rem; border-radius:6px; border:1px solid #cbd2d9; font-size:0.84rem;">
-          <option value="ALL">All Categories (36)</option>
+          <option value="ALL">All Categories (37)</option>
           <option value="Main Schedules">Main Schedules (10)</option>
           <option value="OAT Sensitivity (30m)">OAT Sensitivity at 30m (16)</option>
           <option value="Erlang-k Convergence (30m)">Erlang-k Convergence at 30m (10)</option>
+          <option value="Coupled Validation (30m)">Coupled Validation at 30m (1)</option>
         </select>
         <span class="ctrl-label" style="margin-left:0.5rem;">Sub-Model:</span>
         <select id="sel-sub" onchange="filterDownloads()" style="padding:0.32rem 0.6rem; border-radius:6px; border:1px solid #cbd2d9; font-size:0.84rem;">
           <option value="ALL">All Sub-Models</option>
           <option value="Persistent (P)">Persistent (P)</option>
           <option value="Non-Persistent (NP)">Non-Persistent (NP)</option>
+          <option value="Combined (P + NP)">Combined (P + NP)</option>
         </select>
       </div>
       <div class="ctrl-group">
         <a class="btn primary" href="data/mtd_mercury_raw_datasets.zip" download style="text-decoration:none;">
-          Download All 36 Files (.zip, <span id="lbl-zip-kb"></span> KB)
+          Download All 37 Files (.zip, <span id="lbl-zip-kb"></span> KB)
         </a>
       </div>
     </div>
