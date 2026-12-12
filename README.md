@@ -1,24 +1,24 @@
 # Time-Based MTD Multi-Threat Risk Assessment Dashboard
 
-Interactive open-science companion dashboard and exact analytical datasets for evaluating fixed time-based Moving Target Defense (MTD) schedules under simultaneous **persistent** (five-stage Cyber Kill Chain across four diverse variants) and **non-persistent** (four-phase Erlang IFR) threats over a 720-hour (one-month) operational horizon.
+Interactive open-science companion dashboard and numerical evaluation datasets for evaluating fixed time-based Moving Target Defense (MTD) schedules under simultaneous **persistent** (five-stage Cyber Kill Chain across four diverse variants) and **non-persistent** (four-phase Erlang IFR) threats over a 720-hour (one-month) operational horizon.
 
 **Live Dashboard:** https://matheustor4.github.io/mtd-multithreat-dashboard/
 
 ## Interactive Modules
 
-1. **Transient Evolution Explorer (Exact CTMC):** Interactive curves for `PAS-NP`, `PAS-P`, `PAS_sys` (global system compromise), and `Elusiveness` across fixed MTD intervals (`15m`, `30m`, `45m`, `60m`) versus the undefended baseline, with optional overlay of closed-form analytical baseline expressions.
+1. **Transient Evolution Explorer (Numerical CTMC):** Interactive curves for `PAS-NP`, `PAS-P`, `PAS_sys` (global system compromise), and `Elusiveness` across fixed MTD intervals (`15m`, `30m`, `45m`, `60m`) versus the undefended baseline, with optional overlay of closed-form analytical baseline expressions.
 2. **Unified Sizing & Downtime Return (`PE_H^AUC` & `Eff_sys`):** Real-time sliders for persistent threat priority weight (`w_P`), mission horizon (`H` from 24 h to 720 h), and minimum protection target (`tau`), applying the two-step schedule selection rule alongside SPN-integrated downtime (`DT_sys`), effective safe operating time (`Eff_sys`), and horizon-truncated marginal returns, with CSV export.
-3. **Latent Foothold Explorer:** Stacked state-space partition (`Clean`, `Latent Foothold`, `Compromised`) and exact transient latent foothold wave `P_FH(t)` with conditional foothold risk `P(FH | S)` at any hour `t` in `[1, 720]`.
-4. **Parameter & Structural Sensitivity Analysis (`30m`, `t = 720 h`):** Interactive one-at-a-time (`±50%`) tornado charts ranked by the Sensitivity Index (`SI`) across security and downtime metrics, paired with Erlang-`k` (`k = 1, 5, 10, 20`) phase-convergence curves.
-5. **Raw Mercury Datasets Hub:** Filterable repository for downloading all **34 raw Mercury CTMC uniformization outputs** individually or as a single archive (`data/mtd_mercury_raw_datasets.zip`).
+3. **Latent Foothold Explorer:** Stacked state-space partition (`Clean`, `Latent Foothold`, `Compromised`) and transient latent foothold wave `P_FH(t)` with conditional foothold risk `P(FH | S)` at any hour `t` in `[1, 720]`.
+4. **Parameter & Structural Sensitivity Analysis (`30m`, `t = 720 h`):** Interactive one-at-a-time (`±50%`) tornado charts ranked by the Sensitivity Index (`SI`) across security and downtime metrics, paired with Erlang-`k` (`k = 1, 5, 10, 20, 40`) phase-convergence curves.
+5. **Raw Mercury Datasets Hub:** Filterable repository for downloading all **36 raw Mercury CTMC uniformization outputs** individually or as a single archive (`data/mtd_mercury_raw_datasets.zip`).
 
 ## Raw Dataset Schema
 
-All 34 `.txt` files inside `data/` were generated via exact CTMC transient uniformization in the **Mercury** dependability environment (`t = 0` to `720 h`, step `1 h`, 721 points per trajectory):
+All 36 `.txt` files inside `data/` were generated via numerical CTMC transient uniformization in the **Mercury** dependability environment (`t = 0` to `720 h`, step `1 h`, 721 points per trajectory):
 
 - **Main Schedules (10 files):** `P-{Baseline,60min,45min,30min,15min}.txt` and `NP-{Baseline,60min,45min,30min,15min}.txt`.
 - **OAT Parameter Sensitivity at 30m (16 files):** `±50%` perturbations of `Recon_V`, `Exploit_V`, `Exfil_V`, `Infect_V`, `Search_V`, `MTD_Downtime`, `Atk_Prog`, and `Downtime_MTD_NP`.
-- **Erlang-k Structural Convergence at 30m (8 files):** `P-SA-k-{1,5,10,20}.txt` and `NP-SA-k-{1,5,10,20}.txt`.
+- **Erlang-k Structural Convergence at 30m (10 files):** `P-SA-k-{1,5,10,20,40}.txt` and `NP-SA-k-{1,5,10,20,40}.txt`.
 
 ## Running Locally
 

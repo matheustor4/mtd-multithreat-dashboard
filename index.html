@@ -370,17 +370,17 @@
 
 <header>
   <div class="container">
-    <span class="header-tag">Open-Science Companion Artifact &bull; Exact CTMC Uniformization (Mercury)</span>
+    <span class="header-tag">Open-Science Companion Artifact &bull; Numerical CTMC Uniformization (Mercury)</span>
     <h1>Quantifying Time-Based Moving Target Defense Against Simultaneous Persistent and Non-Persistent Threats</h1>
     <p class="subtitle">
-      Interactive explorer for exact transient Stochastic Petri Net (SPN) evaluations over a 720-hour (one-month) horizon across four diverse system variants, featuring global compromise accounting, SPN-integrated downtime, latent foothold decomposition, risk-weighted schedule sizing, and one-at-a-time (&plusmn;50%) &amp; Erlang-<em>k</em> sensitivity analyses.
+      Interactive explorer for numerical transient Stochastic Petri Net (SPN) evaluations over a 720-hour (one-month) horizon across four diverse system variants, featuring global compromise accounting, SPN-integrated downtime, latent foothold decomposition, risk-weighted schedule sizing, and one-at-a-time (&plusmn;50%) &amp; Erlang-<em>k</em> sensitivity analyses.
     </p>
     <nav class="nav-pills">
       <a href="#mod1">1. Transient Explorer</a>
       <a href="#mod2">2. Unified Sizing &amp; Downtime Return</a>
       <a href="#mod3">3. Latent Foothold Wave</a>
       <a href="#mod4">4. Sensitivity Analysis (OAT &amp; Erlang-k)</a>
-      <a href="#mod5">5. Raw Mercury Datasets (34)</a>
+      <a href="#mod5">5. Raw Mercury Datasets (36)</a>
     </nav>
   </div>
 </header>
@@ -390,8 +390,8 @@
   <!-- KPI OVERVIEW -->
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">Analytical Solver</div>
-      <div class="kpi-value">Exact CTMC</div>
+      <div class="kpi-label">Numerical Solver</div>
+      <div class="kpi-value">Numerical CTMC</div>
       <div class="kpi-note">Mercury transient uniformization (721 hourly points, zero sampling variance).</div>
     </div>
     <div class="kpi-card teal">
@@ -406,8 +406,8 @@
     </div>
     <div class="kpi-card vermilion">
       <div class="kpi-label">Open Artifact Scope</div>
-      <div class="kpi-value">34 Datasets</div>
-      <div class="kpi-note">10 main schedule curves + 16 OAT (&plusmn;50%) + 8 Erlang-<em>k</em> convergence outputs.</div>
+      <div class="kpi-value">36 Datasets</div>
+      <div class="kpi-note">10 main schedule curves + 16 OAT (&plusmn;50%) + 10 Erlang-<em>k</em> convergence outputs.</div>
     </div>
   </div>
 
@@ -416,11 +416,11 @@
   <!-- ===================================================================== -->
   <section class="module" id="mod1">
     <div class="module-header">
-      <h2>1. Transient Evolution Explorer (Exact CTMC)</h2>
+      <h2>1. Transient Evolution Explorer (Numerical CTMC)</h2>
       <span class="module-badge">RQ2 &bull; Individual &amp; Global Trajectories</span>
     </div>
     <p class="module-desc">
-      Inspect exact transient trajectories for Non-Persistent Attack Success (<strong>PAS-NP</strong>), Persistent Attack Success (<strong>PAS-P</strong>), Global System Compromise (<strong>PAS<sub>sys</sub></strong>), and clean pre-reconnaissance probability (<strong>Elusiveness</strong>) across fixed MTD intervals (15m to 60m) versus the undefended baseline. Optionally overlay the closed-form analytical baseline expressions from Appendix&nbsp;A.
+      Inspect numerical transient trajectories for Non-Persistent Attack Success (<strong>PAS-NP</strong>), Persistent Attack Success (<strong>PAS-P</strong>), Global System Compromise (<strong>PAS<sub>sys</sub></strong>), and clean pre-reconnaissance probability (<strong>Elusiveness</strong>) across fixed MTD intervals (15m to 60m) versus the undefended baseline. Optionally overlay the closed-form analytical baseline expressions from Appendix&nbsp;A.
     </p>
 
     <div class="controls-bar">
@@ -616,7 +616,7 @@
       <span class="module-badge">OAT &plusmn;50% &amp; Erlang-k Convergence</span>
     </div>
     <p class="module-desc">
-      Examine how &plusmn;50% one-at-a-time (OAT) perturbations around nominal transition delays affect security and downtime via the Sensitivity Index (<em>SI</em>), and inspect how increasing the Erlang clock stages (<em>k</em> &isin; {1, 5, 10, 20}, fixed mean <em>T</em> = 30 min) converges toward periodic behavior.
+      Examine how &plusmn;50% one-at-a-time (OAT) perturbations around nominal transition delays affect security and downtime via the Sensitivity Index (<em>SI</em>), and inspect how increasing the Erlang clock stages (<em>k</em> &isin; {1, 5, 10, 20, 40}, fixed mean <em>T</em> = 30 min) converges toward periodic behavior.
     </p>
 
     <div class="controls-bar">
@@ -676,20 +676,20 @@
   <section class="module" id="mod5">
     <div class="module-header">
       <h2>5. Raw Mercury Datasets (Open-Science Repository)</h2>
-      <span class="module-badge">34 Exact Uniformization Files</span>
+      <span class="module-badge">36 Numerical Uniformization Files</span>
     </div>
     <p class="module-desc">
-      Download all 34 raw tab-delimited Mercury transient analysis outputs directly (10 main schedule files, 16 one-at-a-time sensitivity files at 30m, and 8 Erlang-<em>k</em> phase-convergence files). Each file contains 721 hourly evaluation points spanning <em>t</em> &isin; [0, 720]&nbsp;hours.
+      Download all 36 raw tab-delimited Mercury transient evaluation outputs directly (10 main schedule files, 16 one-at-a-time sensitivity files at 30m, and 10 Erlang-<em>k</em> phase-convergence files). Each file contains 721 hourly evaluation points spanning <em>t</em> &isin; [0, 720]&nbsp;hours.
     </p>
 
     <div class="controls-bar" style="justify-content:space-between;">
       <div class="ctrl-group">
         <span class="ctrl-label">Category:</span>
         <select id="sel-cat" onchange="filterDownloads()" style="padding:0.32rem 0.6rem; border-radius:6px; border:1px solid #cbd2d9; font-size:0.84rem;">
-          <option value="ALL">All Categories (34)</option>
+          <option value="ALL">All Categories (36)</option>
           <option value="Main Schedules">Main Schedules (10)</option>
           <option value="OAT Sensitivity (30m)">OAT Sensitivity at 30m (16)</option>
-          <option value="Erlang-k Convergence (30m)">Erlang-k Convergence at 30m (8)</option>
+          <option value="Erlang-k Convergence (30m)">Erlang-k Convergence at 30m (10)</option>
         </select>
         <span class="ctrl-label" style="margin-left:0.5rem;">Sub-Model:</span>
         <select id="sel-sub" onchange="filterDownloads()" style="padding:0.32rem 0.6rem; border-radius:6px; border:1px solid #cbd2d9; font-size:0.84rem;">
@@ -700,7 +700,7 @@
       </div>
       <div class="ctrl-group">
         <a class="btn primary" href="data/mtd_mercury_raw_datasets.zip" download style="text-decoration:none;">
-          Download All 34 Files (.zip, <span id="lbl-zip-kb"></span> KB)
+          Download All 36 Files (.zip, <span id="lbl-zip-kb"></span> KB)
         </a>
       </div>
     </div>
@@ -725,7 +725,7 @@
 </main>
 
 <footer>
-  Open-Science Companion Dashboard &bull; Exact Mercury CTMC Uniformization Outputs &bull; Released under the MIT License
+  Open-Science Companion Dashboard &bull; Numerical Mercury CTMC Uniformization Outputs &bull; Released under the MIT License
 </footer>
 
 <script>
@@ -1149,7 +1149,7 @@ function renderFoothold() {
     annotations: annots
   }), PLOT_CFG);
 
-  // Right chart: exact transient latent foothold wave
+  // Right chart: transient latent foothold wave
   const waveTraces = [];
   ["15m", "30m", "45m", "60m"].forEach(s => {
     const pArr = D.main[s].pas_p;
@@ -1171,7 +1171,7 @@ function renderFoothold() {
   });
 
   Plotly.newPlot("plot-fh-wave", waveTraces, baseLayout({
-    title: { text: "Exact Transient Latent Foothold Wave Over 720 h", font: { size: 13 } },
+    title: { text: "Transient Latent Foothold Wave Over 720 h", font: { size: 13 } },
     xaxis: { title: "Time (hours)", range: [0, 720], dtick: 120, gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
     yaxis: { title: "Latent Foothold Probability P<sub>FH</sub>(t) (%)", range: [0, 26], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
     shapes: [
@@ -1299,11 +1299,11 @@ function renderSensitivity() {
   ], baseLayout({
     title: { text: "Erlang-k Clock Phase Convergence (30m, t = 720 h)", font: { size: 13 } },
     margin: { l: 55, r: 58, t: 48, b: 46 },
-    xaxis: { title: "Erlang Stages k (fixed T = 30 min)", tickvals: [1, 5, 10, 15, 20], range: [0, 21.5], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
+    xaxis: { title: "Erlang Stages k (fixed T = 30 min)", tickvals: [1, 5, 10, 20, 40], range: [0, 42.5], gridcolor: "#e6eaef", linecolor: "#333", mirror: true },
     yaxis: { title: "PAS-P / Elusiveness (%)", range: [0, 100], gridcolor: "#e6eaef", linecolor: "#333", mirror: false },
     yaxis2: { title: "PAS-NP (%)", overlaying: "y", side: "right", range: [0, 6.0], showgrid: false, linecolor: "#0072B2", tickfont: { color: "#0072B2" }, titlefont: { color: "#0072B2" } },
     shapes: [{ type: "line", x0: 10, x1: 10, y0: 0, y1: 100, line: { color: "#666", width: 1.3, dash: "dot" } }],
-    annotations: [{ x: 10.4, y: 95, text: "Adopted (k = 10)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#444" } }]
+    annotations: [{ x: 11.0, y: 95, text: "Adopted (k = 10)", showarrow: false, xanchor: "left", font: { size: 10.5, color: "#444" } }]
   }), PLOT_CFG);
 
   // Erlang table
